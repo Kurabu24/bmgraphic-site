@@ -1,0 +1,26 @@
+<%- include('../partials/admin-header') %>
+<p><a href="/admin/catalogue">← Catalogue</a></p>
+<h1><%= p.id ? 'Modifier' : 'Nouveau produit' %></h1>
+<form method="post" action="/admin/catalogue/enregistrer?_csrf=<%= csrf %>" enctype="multipart/form-data" class="card form-narrow">
+  <% if (p.id) { %><input type="hidden" name="id" value="<%= p.id %>"><% } %>
+  <div class="field"><label>Titre affiché *</label><input name="title" value="<%= p.title %>" required></div>
+  <div class="field"><label>Sous-titre</label><input name="subtitle" value="<%= p.subtitle || '' %>"></div>
+  <div class="grid-3">
+    <div class="field"><label>ID produit Realisaprint *</label><input name="rp_product" value="<%= p.rp_product %>" required inputmode="numeric"></div>
+    <div class="field"><label>ID stock *</label><input name="rp_stock" value="<%= p.rp_stock %>" required inputmode="numeric"></div>
+    <div class="field"><label>Catégorie</label><input name="category" value="<%= p.category || '' %>" placeholder="Cartes, Flyers et dépliants…"></div>
+  </div>
+  <div class="grid-2">
+    <div class="field"><label>Badge (optionnel)</label><input name="badge" value="<%= p.badge || '' %>" maxlength="30" placeholder="Nouveau, Best-seller…"></div>
+    <div class="field"><label>Adresse de la page (slug)</label><input name="slug" value="<%= p.slug || '' %>" placeholder="généré depuis le titre"></div>
+  </div>
+    <div class="field"><label>Description</label><textarea name="description" rows="5"><%= p.description || '' %></textarea></div>
+  <div class="grid-2">
+    <div class="field"><label>Photo (JPG, PNG, WebP, SVG – 8 Mo max)</label><input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp,.svg"><input type="hidden" name="image" value="<%= p.image || '' %>"><% if (p.image) { %><img src="<%= p.image %>" alt="" width="160" class="thumb"><% } %></div>
+    <div class="field"><label>Ordre d'affichage</label><input name="position" value="<%= p.position %>" inputmode="numeric"><label class="check"><input type="checkbox" name="active" <%= p.active ? 'checked' : '' %>> Actif (affiché dès que Realisaprint calcule son prix)</label><label class="check"><input type="checkbox" name="featured" <%= p.featured ? 'checked' : '' %>> Produit phare (page d'accueil)</label></div>
+  </div>
+  <% if (p.id) { %><p class="small muted">État : <%= p.available ? 'visible, prix vérifié' : p.check_error ? 'masqué, refusé par Realisaprint : ' + p.check_error : 'en attente de vérification' %>.</p><% } %>
+  <button class="btn btn-lg">Enregistrer</button>
+</form>
+<% if (p.id) { %><form method="post" action="/admin/catalogue/<%= p.id %>/supprimer"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link-btn danger">Supprimer ce produit</button></form><% } %>
+<%- include('../partials/admin-footer') %>

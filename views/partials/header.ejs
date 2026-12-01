@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | <%= company.name %> – Impression & agence de communication à Marseille</title>
+  <meta name="description" content="<%= typeof description !== 'undefined' && description ? description.slice(0, 155) : company.name + ', agence de communication et imprimerie en ligne à Marseille : cartes de visite, flyers, bâches, stickers, roll-up, livrés partout en France.' %>">
+  <script src="/static/js/theme.js"></script>
+  <link rel="preload" href="/static/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/static/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/img/favicon.png">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/brand.css">
+  <meta name="theme-color" content="#10120f">
+  <meta property="og:title" content="<%= title %> | <%= company.name %>">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="<%= baseUrl %>/static/img/logo.png">
+</head>
+<body>
+<%- include('icons') %>
+<a class="skip" href="#main">Aller au contenu</a>
+<% if (mock) { %><div class="demo-banner">Mode démonstration : prix et produits fictifs, aucune commande n'est réellement imprimée.</div><% } %>
+<header class="site-header">
+  <div class="container">
+    <div class="header-top">
+      <a class="logo" href="/" aria-label="<%= company.name %> – accueil">
+        <img class="logo-light" src="<%= logo %>" alt="<%= company.name %>" width="52" height="52">
+        <img class="logo-dark" src="<%= logoLight %>" alt="<%= company.name %>" width="52" height="52">
+      </a>
+      <form class="search" action="/produits" method="get" role="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input type="search" name="q" placeholder="Chercher parmi <%= productCount %> produits : carte de visite…" value="<%= typeof q !== 'undefined' ? q : '' %>" aria-label="Rechercher un produit">
+      </form>
+      <div class="header-actions">
+        <% if (company.phone) { %><a class="phone-box" href="tel:<%= company.phone.replace(/\s/g,'') %>"><small>L'atelier répond</small><strong><%= company.phone %></strong></a><% } %>
+        <div class="tax-toggle" role="group" aria-label="Afficher les prix">
+          <button type="button" data-tax="ht" aria-pressed="false">HT</button>
+          <button type="button" data-tax="ttc" aria-pressed="true">TTC</button>
+        </div>
+        <button type="button" class="icon-btn theme-toggle" aria-label="Changer de thème clair / foncé" title="Thème clair / foncé">
+          <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
+        </button>
+        <a href="/panier" class="cart-btn" aria-label="Panier (<%= cartCount %>)"><svg class="icon"><use href="#i-bag"/></svg><span class="label">Panier</span><span class="badge"><%= cartCount %></span></a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="cat-nav" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <nav id="cat-nav" class="cat-nav" aria-label="Navigation principale">
+      <form class="mobile-search search" action="/produits" method="get" role="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input type="search" name="q" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+      </form>
+      <a href="/produits" class="all mobile-only <%= path === '/produits' && !currentCategoryName ? 'active' : '' %>"><svg class="icon"><use href="#i-menu"/></svg>Tous les produits</a>
+      <button type="button" class="all mega-toggle desktop-only" aria-expanded="false" aria-controls="mega-menu"><svg class="icon"><use href="#i-menu"/></svg>Produits<svg class="icon chev"><use href="#i-chevron"/></svg></button>
+      <% categories.forEach(function(c, i){ %>
+        <a href="/produits?categorie=<%= encodeURIComponent(c.name) %>" class="<%= i >= 6 ? 'cat-extra' : i >= 3 ? 'cat-md' : '' %> <%= currentCategoryName === c.name ? 'active' : '' %>"><svg class="icon"><use href="#i-<%= c.icon %>"/></svg><%= c.name %></a>
+      <% }) %>
+      <span class="spacer"></span>
+      <a href="/services" class="page-link <%= path.startsWith('/services') ? 'active' : '' %>">Services</a>
+      <a href="/a-propos" class="page-link <%= path === '/a-propos' ? 'active' : '' %>">À propos</a>
+      <a href="/devis" class="page-link <%= path === '/devis' ? 'active' : '' %>">Devis</a>
+      <a href="/contact" class="page-link <%= path === '/contact' ? 'active' : '' %>">Contact</a>
+    </nav>
+    <div id="mega-menu" class="mega" hidden>
+      <div class="mega-grid">
+        <% categories.forEach(function(c){ %>
+        <a href="/produits?categorie=<%= encodeURIComponent(c.name) %>" class="mega-item"><svg class="icon"><use href="#i-<%= c.icon %>"/></svg><span><strong><%= c.name %></strong><small><%= c.count %> produit<%= c.count > 1 ? 's' : '' %></small></span></a>
+        <% }) %>
+      </div>
+      <div class="mega-foot"><a class="btn" href="/produits">Voir les <%= productCount %> produits</a><a class="link-anim" href="/devis">Un besoin hors catalogue ? Demandez un devis</a></div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<% if (flash) { %><div class="container"><div class="alert alert-<%= flash.type %>" role="status"><%= flash.message %></div></div><% } %>

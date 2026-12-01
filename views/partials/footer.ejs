@@ -1,0 +1,50 @@
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="<%= logoLight %>" alt="<%= company.name %>" width="64" height="64">
+      <span class="script">your vision, perfected</span>
+      <p>Agence de communication et imprimerie à Marseille. Impression professionnelle livrée partout en France.</p>
+      <div class="socials">
+        <% if (company.facebook) { %><a href="<%= company.facebook %>" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a><% } %>
+        <% if (company.instagram) { %><a href="<%= company.instagram %>" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a><% } %>
+        <% if (company.whatsapp) { %><a href="https://wa.me/<%= company.whatsapp.replace(/\D/g,'') %>" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a><% } %>
+      </div>
+    </div>
+    <div>
+      <h3>Produits</h3>
+      <ul><% categories.slice(0, 8).forEach(function(c){ %><li><a href="/produits?categorie=<%= encodeURIComponent(c.name) %>"><%= c.name %></a></li><% }) %><li><a href="/produits">Tout le catalogue</a></li></ul>
+    </div>
+    <div>
+      <h3>L'agence</h3>
+      <ul>
+        <li><a href="/services">Nos services</a></li>
+        <li><a href="/a-propos">À propos</a></li>
+        <li><a href="/devis">Demander un devis</a></li>
+        <li><a href="/preparer-vos-fichiers">Préparer vos fichiers</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><%= company.address %></li>
+        <li><a href="mailto:<%= company.email %>"><%= company.email %></a></li>
+        <% if (company.phone) { %><li><a href="tel:<%= company.phone.replace(/\s/g,'') %>"><%= company.phone %></a></li><% } %>
+        <% if (company.hours) { %><li><%= company.hours %></li><% } %>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <%= new Date().getFullYear() %> <%= company.name %> SAS. Tous droits réservés. Le logo et la marque <%= company.name %> sont la propriété exclusive de <%= company.name %>.</span>
+    <span><a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/cookies">Cookies</a></span>
+    <span><svg class="icon"><use href="#i-lock"/></svg> Paiement sécurisé</span>
+  </div>
+</footer>
+<div class="cookie-notice" id="cookie-notice" hidden>
+  <p>Ce site utilise uniquement des cookies strictement nécessaires (panier, session, sécurité). Aucun cookie publicitaire ni de mesure d'audience. <a href="/cookies">En savoir plus</a></p>
+  <button class="btn btn-small" id="cookie-ok" type="button">J'ai compris</button>
+</div>
+<script src="/static/js/app.js" defer></script>
+</body>
+</html>

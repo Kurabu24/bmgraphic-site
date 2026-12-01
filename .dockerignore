@@ -1,0 +1,9 @@
+node_modules
+data
+.env
+.git
+*.log
+.code-review-graph
+.claude
+.mcp.json
+CLAUDE.md
