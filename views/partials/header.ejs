@@ -3,8 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> | <%= company.name %> – Impression & agence de communication à Marseille</title>
-  <meta name="description" content="<%= typeof description !== 'undefined' && description ? description.slice(0, 155) : company.name + ', agence de communication et imprimerie en ligne à Marseille : cartes de visite, flyers, bâches, stickers, roll-up, livrés partout en France.' %>">
+<%
+  const seoDesc = (typeof description !== 'undefined' && description ? String(description) : company.name + ', agence de communication et imprimerie en ligne à Marseille : cartes de visite, flyers, bâches, stickers, roll-up, textile, objets publicitaires. Prix en direct, livraison incluse partout en France.').replace(/\s+/g, ' ').trim();
+  const seoDescShort = seoDesc.length > 158 ? seoDesc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : seoDesc;
+  const seoTitleFull = typeof seoTitle !== 'undefined' && seoTitle ? seoTitle : title + ' | ' + company.name + ' Marseille';
+  const noIndex = (typeof noindex !== 'undefined' && noindex) || /^\/(panier|commande|paiement|admin)/.test(path);
+  const canonicalUrl = baseUrl + (typeof canonicalPath !== 'undefined' && canonicalPath ? canonicalPath : path);
+  const ogImage = baseUrl + '/static/img/og-cover.png';
+%>
+  <title><%= seoTitleFull %></title>
+  <meta name="description" content="<%= seoDescShort %>">
+  <% if (noIndex) { %><meta name="robots" content="noindex, follow"><% } else { %><link rel="canonical" href="<%= canonicalUrl %>"><% } %>
   <script src="/static/js/theme.js"></script>
   <link rel="preload" href="/static/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/static/img/favicon.png" type="image/png">
@@ -12,10 +21,34 @@
   <link rel="stylesheet" href="/static/css/style.css">
   <link rel="stylesheet" href="/brand.css">
   <meta name="theme-color" content="#10120f">
-  <meta property="og:title" content="<%= title %> | <%= company.name %>">
+  <meta property="og:site_name" content="<%= company.name %>">
+  <meta property="og:title" content="<%= seoTitleFull %>">
+  <meta property="og:description" content="<%= seoDescShort %>">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:image" content="<%= baseUrl %>/static/img/logo.png">
+  <meta property="og:url" content="<%= canonicalUrl %>">
+  <meta property="og:image" content="<%= ogImage %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <% if (path === '/') {
+    const addr = String(company.address || '');
+    const m = addr.match(/^(.*?),\s*(\d{5})\s+([^,]+)/);
+    const org = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': ['LocalBusiness', 'ProfessionalService'], '@id': baseUrl + '/#entreprise', name: company.name, url: baseUrl + '/',
+          logo: baseUrl + '/static/img/logo.png', image: ogImage, description: seoDesc,
+          email: company.email || undefined, telephone: company.phone ? company.phone.replace(/\s/g, '') : undefined,
+          address: m ? { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3].trim(), addressCountry: 'FR' } : undefined,
+          areaServed: 'FR', priceRange: '€€',
+          sameAs: [company.facebook, company.instagram].filter(Boolean) },
+        { '@type': 'WebSite', '@id': baseUrl + '/#site', url: baseUrl + '/', name: company.name, inLanguage: 'fr-FR', publisher: { '@id': baseUrl + '/#entreprise' },
+          potentialAction: { '@type': 'SearchAction', target: baseUrl + '/produits?q={search_term_string}', 'query-input': 'required name=search_term_string' } }
+      ]
+    }; %>
+  <script type="application/ld+json"><%- JSON.stringify(org).replace(/</g, '\\u003c') %></script>
+  <% } %>
 </head>
 <body>
 <%- include('icons') %>

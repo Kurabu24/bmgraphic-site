@@ -40,7 +40,7 @@ const VISIBLE = 'active = 1 AND available = 1';
 router.get('/', (req, res) => {
   // Featured products first, completed with other products so the section is never empty.
   const products = db.prepare(`SELECT * FROM catalogue WHERE ${VISIBLE} ORDER BY featured DESC, position, title LIMIT 8`).all();
-  res.render('home', { title: 'Impression en ligne et agence de communication', products });
+  res.render('home', { title: 'Impression en ligne et agence de communication', seoTitle: 'BMGRAPHIC – Imprimerie en ligne & agence de communication à Marseille', products });
 });
 
 router.get('/produits', (req, res) => {
@@ -60,7 +60,12 @@ router.get('/produits', (req, res) => {
   const title = q ? `Résultats pour « ${q} »` : cat || 'Tous nos produits';
   // Without a filter, show the catalogue category by category (a few products each).
   const groups = !cat && !q ? res.locals.categories.map((c) => ({ ...c, products: products.filter((p) => p.category === c.name) })).filter((g) => g.products.length) : null;
-  res.render('catalogue', { title, products, groups, currentCategory: cat, q });
+  const count = products.length;
+  const description = q ? '' : cat
+    ? `${cat} sur mesure : ${count} produit${count > 1 ? 's' : ''} à configurer en ligne chez BMGRAPHIC, imprimerie à Marseille. Prix en direct, livraison incluse partout en France.`
+    : `Plus de ${Math.floor(count / 10) * 10} produits imprimés à configurer en ligne : cartes de visite, flyers, brochures, bâches, roll-up, stickers, textile, objets publicitaires. Livraison incluse.`;
+  const canonicalPath = cat ? `/produits?categorie=${encodeURIComponent(cat)}` : '/produits';
+  res.render('catalogue', { title, products, groups, currentCategory: cat, q, description, canonicalPath, noindex: !!q });
 });
 
 router.get('/produits/:slug', async (req, res, next) => {
@@ -78,7 +83,7 @@ router.get('/produits/:slug', async (req, res, next) => {
   res.render('product', { title: product.title, product, options, unavailable, description: product.description });
 });
 
-router.get('/preparer-vos-fichiers', (req, res) => res.render('guide', { title: 'Préparer vos fichiers' }));
+router.get('/preparer-vos-fichiers', (req, res) => res.render('guide', { title: 'Préparer vos fichiers', description: 'Comment préparer un fichier prêt à imprimer : format PDF, fonds perdus, marges de sécurité, résolution, couleurs CMJN. Gabarits fournis pour chaque produit.' }));
 router.get('/services', (req, res) => res.render('services', { title: 'Nos services d\'agence', description: 'Identité visuelle, design print et web, illustration, covering, photo, vidéo, 3D, flocage et sérigraphie : l\'agence BMGRAPHIC à Marseille.' }));
 router.get('/a-propos', (req, res) => res.render('about', { title: 'À propos', description: 'BMGRAPHIC, agence de communication et imprimerie à Marseille : un collectif créatif et stratégique, obsédé par les résultats.' }));
 
@@ -362,7 +367,7 @@ router.post('/devis', formLimiter, (req, res, next) => {
 });
 
 // ---------- contact ----------
-router.get('/contact', (req, res) => res.render('contact', { title: 'Contact', form: {}, sent: false, errors: [] }));
+router.get('/contact', (req, res) => res.render('contact', { title: 'Contact', description: 'Contactez BMGRAPHIC, imprimerie et agence de communication à Marseille : une question sur une commande, un fichier ou un produit ? Nous répondons en jours ouvrés.', form: {}, sent: false, errors: [] }));
 router.post('/contact', formLimiter, async (req, res) => {
   const s = (v, n) => String(v || '').trim().slice(0, n);
   const form = { name: s(req.body.name, 120), email: s(req.body.email, 200), phone: s(req.body.phone, 30), subject: s(req.body.subject, 200), body: s(req.body.body, 5000) };
@@ -381,7 +386,7 @@ router.post('/contact', formLimiter, async (req, res) => {
 router.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /panier\nDisallow: /commande\nSitemap: ${config.baseUrl}/sitemap.xml\n`));
 router.get('/sitemap.xml', (req, res) => {
   const products = db.prepare(`SELECT slug FROM catalogue WHERE ${VISIBLE}`).all();
-  const urls = ['/', '/produits', '/services', '/a-propos', '/devis', '/preparer-vos-fichiers', '/contact', '/mentions-legales', '/cgv', '/confidentialite', '/cookies', ...products.map((p) => `/produits/${p.slug}`)];
+  const urls = ['/', '/produits', '/services', '/a-propos', '/devis', '/preparer-vos-fichiers', '/contact', ...res.locals.categories.map((cat) => `/produits?categorie=${encodeURIComponent(cat.name)}`), ...products.map((p) => `/produits/${p.slug}`), '/mentions-legales', '/cgv', '/confidentialite', '/cookies'];
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${config.baseUrl}${u}</loc></url>`).join('')}</urlset>`);
 });
 router.get('/healthz', (req, res) => res.json({ ok: true, queue: { save: rp.queueDepth('save_configuration'), price: rp.queueDepth('get_price') } }));

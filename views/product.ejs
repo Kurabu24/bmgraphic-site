@@ -1,6 +1,10 @@
 <%- include('partials/header') %>
 <section class="container page product-page">
   <nav class="breadcrumb"><a href="/">Accueil</a> / <a href="/produits">Produits</a> / <% if (product.category) { %><a href="/produits?categorie=<%= encodeURIComponent(product.category) %>"><%= product.category %></a> / <% } %><span><%= product.title %></span></nav>
+  <% const crumbs = [{ name: 'Accueil', url: baseUrl + '/' }, { name: 'Produits', url: baseUrl + '/produits' }];
+     if (product.category) crumbs.push({ name: product.category, url: baseUrl + '/produits?categorie=' + encodeURIComponent(product.category) });
+     crumbs.push({ name: product.title, url: baseUrl + '/produits/' + product.slug }); %>
+  <script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })) }).replace(/</g, '\\u003c') %></script>
   <div class="product-layout">
     <div class="product-media reveal">
       <div class="main-img"><img src="<%= product.image || '/static/img/products/default-v2.svg' %>" alt="<%= product.title %>" width="600" height="450"></div>

@@ -196,3 +196,10 @@ npm run dev        # http://localhost:3000, demo data, demo payment, admin passw
 - Uploads are checked by extension and content, renamed, and stored outside the web root.
 - The container runs as a non-root user. The app is only reachable through the reverse proxy.
 - Print files are deleted 6 months after the order; abandoned carts after 7 days.
+
+## 9. License and brand
+
+The source code is published for transparency and reference. **All rights reserved**: no license is granted to reuse, copy or redistribute it (see `"license": "UNLICENSED"` in `package.json`).
+The BMGRAPHIC name, logo and illustrations are the exclusive property of BMGRAPHIC SAS and may not be reused.
+
+Never commit the `.env` file or the `data/` folder: they hold the secret keys and the customers' orders.

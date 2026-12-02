@@ -1,23 +1,28 @@
 <%- include('partials/header') %>
-<section class="hero">
+<section class="hero hero-v2">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="container hero-inner">
-    <div class="reveal">
+    <div class="hero-copy reveal">
       <span class="eyebrow"><span class="dot"></span>Imprimerie en ligne &amp; agence à Marseille</span>
-      <h1>Vos impressions pro, livrées partout en France <span class="script">your vision, perfected</span></h1>
-      <p class="lead">Cartes de visite, flyers, bâches, stickers, roll-up, textile, objets publicitaires…<% if (productCount >= 20) { %> plus de <%= Math.floor(productCount / 10) * 10 %> produits.<% } %> Configurez votre produit, voyez le prix tout de suite, déposez votre fichier et payez en ligne. Livraison incluse.</p>
+      <h1>Vos impressions pro, <span class="hl">livrées partout</span> en France</h1>
+      <span class="script hero-script">your vision, perfected</span>
+      <p class="lead">Cartes de visite, flyers, bâches, stickers, roll-up, textile, objets publicitaires… Configurez votre produit, voyez le prix tout de suite, déposez votre fichier et payez en ligne.</p>
       <div class="hero-cta">
         <a class="btn btn-lg" href="/produits">Voir les produits <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-lg btn-ghost" href="/services">Nos services d'agence</a>
+        <a class="btn btn-lg btn-glass" href="/devis">Demander un devis</a>
       </div>
-      <div class="hero-trust">
-        <span><svg class="icon"><use href="#i-truck"/></svg>Livraison incluse en France</span>
-        <span><svg class="icon"><use href="#i-lock"/></svg>Paiement sécurisé</span>
-        <span><svg class="icon"><use href="#i-download"/></svg>Gabarits fournis</span>
-      </div>
+      <ul class="hero-stats">
+        <% if (productCount >= 20) { %><li><strong><%= Math.floor(productCount / 10) * 10 %>+</strong><span>produits à configurer</span></li><% } %>
+        <li><strong>0 €</strong><span>de frais de livraison</span></li>
+        <li><strong>100 %</strong><span>paiement sécurisé</span></li>
+      </ul>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <span class="spin-ring"></span>
-      <img src="/static/img/illus/hero-ring.webp" alt="" width="560" height="560" fetchpriority="high">
+    <div class="hero-stack" aria-hidden="true">
+      <div class="stack-card stack-main"><img src="/static/img/products/cartes-de-visite-v2.svg" alt="" width="800" height="600" fetchpriority="high"><span class="stack-label">Cartes de visite</span></div>
+      <div class="stack-card stack-a"><img src="/static/img/products/flyers-v2.svg" alt="" width="800" height="600"><span class="stack-label">Flyers</span></div>
+      <div class="stack-card stack-b"><img src="/static/img/products/stickers-v2.svg" alt="" width="800" height="600"><span class="stack-label">Stickers</span></div>
+      <div class="float-chip chip-price"><svg class="icon"><use href="#i-check"/></svg><span><strong>Prix en direct</strong><small>calculé à la configuration</small></span></div>
+      <div class="float-chip chip-file"><svg class="icon"><use href="#i-download"/></svg><span><strong>Gabarit fourni</strong><small>pour un fichier parfait</small></span></div>
     </div>
   </div>
 </section>
@@ -27,18 +32,27 @@
   <% [0, 1].forEach(function(){ words.forEach(function(w){ %><span><%= w %></span><% }) }) %>
 </div></div>
 
+<section class="section trust-section">
+  <div class="container trust-strip reveal-stagger">
+    <div class="trust-item"><span class="ic"><svg class="icon"><use href="#i-award"/></svg></span><div><h3>Qualité professionnelle</h3><p>Offset et numérique sur des supports sélectionnés.</p></div></div>
+    <div class="trust-item"><span class="ic"><svg class="icon"><use href="#i-download"/></svg></span><div><h3>Gabarits fournis</h3><p>Le gabarit exact de votre produit, prêt à remplir.</p></div></div>
+    <div class="trust-item"><span class="ic"><svg class="icon"><use href="#i-truck"/></svg></span><div><h3>Livraison incluse</h3><p>Délais de fabrication et de livraison affichés.</p></div></div>
+    <div class="trust-item"><span class="ic"><svg class="icon"><use href="#i-lock"/></svg></span><div><h3>Paiement sécurisé</h3><p>Carte, Apple Pay, Google Pay via Mollie.</p></div></div>
+  </div>
+</section>
+
 <% if (categories.length) { %>
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
       <div><span class="kicker">Catalogue</span><h2>Que voulez-vous imprimer ?</h2></div>
-      <a class="link-anim" href="/produits">Tous les produits</a>
+      <a class="link-pill" href="/produits">Tous les produits <svg class="icon"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="cat-cards reveal-stagger">
+    <div class="cat-bento reveal-stagger">
       <% categories.forEach(function(c){ %>
       <a class="cat-card" href="/produits?categorie=<%= encodeURIComponent(c.name) %>">
         <span class="cat-card-img"><% if (c.image) { %><img src="<%= c.image %>" alt="" width="400" height="300" loading="lazy"><% } else { %><svg class="icon"><use href="#i-<%= c.icon %>"/></svg><% } %></span>
-        <span class="cat-card-body"><svg class="icon"><use href="#i-<%= c.icon %>"/></svg><strong><%= c.name %></strong><span class="count"><%= c.count %></span></span>
+        <span class="cat-card-body"><strong><%= c.name %></strong><span class="count"><%= c.count %> produit<%= c.count > 1 ? 's' : '' %></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
       </a>
       <% }) %>
     </div>
@@ -46,50 +60,42 @@
 </section>
 <% } %>
 
+<% if (products.length) { %>
 <section class="section section-alt">
   <div class="container">
     <div class="section-head reveal">
       <div><span class="kicker">Les incontournables</span><h2>Nos produits phares</h2><p>Prix calculés en direct, fabrication professionnelle, livraison incluse.</p></div>
-      <a class="link-anim" href="/produits">Voir tout le catalogue</a>
+      <a class="link-pill" href="/produits">Voir tout le catalogue <svg class="icon"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="product-grid reveal-stagger">
+    <div class="product-grid product-rail reveal-stagger">
       <% products.slice(0, 8).forEach(function(p){ %><%- include('partials/product-card', { p }) %><% }) %>
     </div>
   </div>
 </section>
+<% } %>
 
 <section class="section">
-  <div class="container features reveal-stagger">
-    <div class="feature"><span class="ic"><svg class="icon"><use href="#i-award"/></svg></span><h3>Qualité professionnelle</h3><p>Impression offset et numérique sur des papiers et supports sélectionnés.</p></div>
-    <div class="feature"><span class="ic"><svg class="icon"><use href="#i-download"/></svg></span><h3>Gabarits fournis</h3><p>Téléchargez le gabarit exact de votre produit pour un fichier parfait.</p></div>
-    <div class="feature"><span class="ic"><svg class="icon"><use href="#i-truck"/></svg></span><h3>Livraison incluse</h3><p>Délais de fabrication et de livraison affichés avant de commander.</p></div>
-    <div class="feature"><span class="ic"><svg class="icon"><use href="#i-lock"/></svg></span><h3>Paiement sécurisé</h3><p>Carte bancaire, Apple Pay, Google Pay via Mollie, certifié PCI-DSS.</p></div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="container split">
-    <div class="reveal">
-      <span class="kicker">Impression petit format</span>
-      <h2>Le bon papier, la bonne finition</h2>
-      <p class="lead">Un large choix de formats, de papiers et de finitions, au meilleur rapport qualité prix.</p>
-      <ul class="pill-list"><li>Cartes de visite</li><li>Flyers</li><li>Dépliants</li><li>Brochures</li><li>Catalogues</li></ul>
-      <a class="btn" href="/produits?categorie=Cartes">Commander mes cartes</a>
-    </div>
-    <div class="reveal"><img src="/static/img/illus/petit-format.webp" alt="Cartes de visite et flyers imprimés par BMGRAPHIC" width="640" height="480" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container split reverse">
-    <div class="reveal">
-      <span class="kicker">Impression grand format</span>
-      <h2>Visible de loin, fait pour durer</h2>
-      <p class="lead">Grâce à notre gamme d'impression numérique, nous vous fournissons une impression de haute qualité sur de nombreux supports.</p>
-      <ul class="pill-list"><li>Bâches</li><li>Banderoles</li><li>Roll-up</li><li>Autocollants</li><li>One way</li></ul>
-      <a class="btn" href="/produits?categorie=B%C3%A2ches%20et%20stands">Voir le grand format</a>
-    </div>
-    <div class="reveal"><img src="/static/img/illus/grand-format.webp" alt="Bâches et banderoles grand format" width="640" height="480" loading="lazy"></div>
+  <div class="container showcase">
+    <article class="show-card show-light reveal">
+      <div class="show-copy">
+        <span class="kicker">Impression petit format</span>
+        <h2>Le bon papier, la bonne finition</h2>
+        <p>Un large choix de formats, de papiers et de finitions, au meilleur rapport qualité prix.</p>
+        <ul class="pill-list"><li>Cartes de visite</li><li>Flyers</li><li>Dépliants</li><li>Brochures</li><li>Catalogues</li></ul>
+        <a class="btn" href="/produits?categorie=Cartes">Commander mes cartes <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="show-media"><img src="/static/img/illus/petit-format.webp" alt="Cartes de visite et flyers imprimés par BMGRAPHIC" width="534" height="800" loading="lazy"></div>
+    </article>
+    <article class="show-card show-dark reveal">
+      <div class="show-copy">
+        <span class="kicker">Impression grand format</span>
+        <h2>Visible de loin, fait pour durer</h2>
+        <p>Une gamme d'impression numérique de haute qualité sur de nombreux supports.</p>
+        <ul class="pill-list"><li>Bâches</li><li>Banderoles</li><li>Roll-up</li><li>Autocollants</li><li>One way</li></ul>
+        <a class="btn" href="/produits?categorie=B%C3%A2ches%20et%20stands">Voir le grand format <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="show-media"><img src="/static/img/illus/grand-format.webp" alt="Bâches et banderoles grand format" width="534" height="800" loading="lazy"></div>
+    </article>
   </div>
 </section>
 
@@ -97,33 +103,36 @@
   <div class="container">
     <div class="section-head reveal">
       <div><span class="kicker">Agence BMGRAPHIC</span><h2>Bien plus qu'une imprimerie</h2><p>Un collectif créatif pour votre image, du logo au site web.</p></div>
-      <a class="link-anim" href="/services">Tous nos services</a>
+      <a class="link-pill" href="/services">Tous nos services <svg class="icon"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="service-grid reveal-stagger">
-      <a class="service" href="/services#identite"><span class="ic"><svg class="icon"><use href="#i-palette"/></svg></span><h3>Identité visuelle</h3><p>Logo, charte graphique, flyers, brochures, plaquettes et affiches.</p></a>
-      <a class="service" href="/services#web"><span class="ic"><svg class="icon"><use href="#i-monitor"/></svg></span><h3>Sites web &amp; webdesign</h3><p>Sites vitrines, blogs et sites de marque, design et développement.</p></a>
-      <a class="service" href="/services#flocage"><span class="ic"><svg class="icon"><use href="#i-shirt"/></svg></span><h3>Flocage &amp; sérigraphie</h3><p>Textiles et objets à votre logo pour vos équipes et vos clients.</p></a>
+      <a class="service" href="/services#identite"><span class="ic"><svg class="icon"><use href="#i-palette"/></svg></span><h3>Identité visuelle</h3><p>Logo, charte graphique, flyers, brochures, plaquettes et affiches.</p><span class="more">Découvrir <svg class="icon"><use href="#i-arrow"/></svg></span></a>
+      <a class="service" href="/services#web"><span class="ic"><svg class="icon"><use href="#i-monitor"/></svg></span><h3>Sites web &amp; webdesign</h3><p>Sites vitrines, blogs et sites de marque, design et développement.</p><span class="more">Découvrir <svg class="icon"><use href="#i-arrow"/></svg></span></a>
+      <a class="service" href="/services#flocage"><span class="ic"><svg class="icon"><use href="#i-shirt"/></svg></span><h3>Flocage &amp; sérigraphie</h3><p>Textiles et objets à votre logo pour vos équipes et vos clients.</p><span class="more">Découvrir <svg class="icon"><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal"><div><span class="kicker">Simple et rapide</span><h2>Comment ça marche ?</h2></div></div>
+    <div class="section-head section-head-center reveal"><div><span class="kicker">Simple et rapide</span><h2>Comment ça marche ?</h2><p>De la configuration à la livraison, en quatre étapes.</p></div></div>
     <ol class="steps-list reveal-stagger">
-      <li><strong>Configurez</strong> votre produit : format, papier, finition, quantité.</li>
-      <li><strong>Obtenez votre prix</strong> TTC, livraison incluse, avec le délai.</li>
-      <li><strong>Déposez votre fichier</strong> (PDF conseillé), avec l'aide du gabarit.</li>
-      <li><strong>Payez en ligne</strong> en toute sécurité et suivez votre commande.</li>
+      <li><span class="step-ic"><svg class="icon"><use href="#i-layers"/></svg></span><strong>Configurez</strong><span>Format, papier, finition, quantité.</span></li>
+      <li><span class="step-ic"><svg class="icon"><use href="#i-check"/></svg></span><strong>Obtenez votre prix</strong><span>TTC, livraison incluse, avec le délai.</span></li>
+      <li><span class="step-ic"><svg class="icon"><use href="#i-upload"/></svg></span><strong>Déposez votre fichier</strong><span>PDF conseillé, avec l'aide du gabarit.</span></li>
+      <li><span class="step-ic"><svg class="icon"><use href="#i-truck"/></svg></span><strong>Payez et recevez</strong><span>Paiement sécurisé et suivi de commande.</span></li>
     </ol>
   </div>
 </section>
 
-<section class="section">
+<section class="section section-cta">
   <div class="container">
     <div class="cta-band reveal">
-      <div><h2>Un projet sur mesure ?</h2><p>Logo, site web, covering, enseigne, flocage ou impression hors catalogue : décrivez votre besoin, nous vous répondons rapidement avec un devis.</p></div>
-      <a class="btn btn-lg" href="/devis">Demander un devis</a>
+      <div><span class="kicker">Sur mesure</span><h2>Un projet hors catalogue ?</h2><p>Logo, site web, covering, enseigne, flocage ou impression spéciale : décrivez votre besoin, nous vous répondons rapidement avec un devis.</p></div>
+      <div class="cta-actions">
+        <a class="btn btn-lg" href="/devis">Demander un devis <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <% if (company.phone) { %><a class="btn btn-lg btn-glass" href="tel:<%= company.phone.replace(/\s/g,'') %>"><svg class="icon"><use href="#i-phone"/></svg><%= company.phone %></a><% } %>
+      </div>
     </div>
   </div>
 </section>
