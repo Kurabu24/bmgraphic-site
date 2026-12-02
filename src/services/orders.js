@@ -103,10 +103,11 @@ async function markPaid(order, paymentInfo) {
 async function notifyPaid(order) {
   const c = order.customer;
   const lines = order.items.map((i) => `- ${i.title} (x${i.quantity}) : ${euro(i.retail_ht)} HT`).join('\n');
+  const md = config.company.mediation;
   await mailer.send({
     to: c.email,
     subject: `Confirmation de votre commande ${order.reference} – BMGRAPHIC`,
-    text: `Bonjour ${c.firstname || ''} ${c.lastname || ''},\n\nMerci pour votre commande ${order.reference}. Votre paiement de ${euro(order.total_ttc)} a bien été reçu.\n\n${lines}\n\nSuivez votre commande et téléchargez votre facture ici :\n${config.baseUrl}/commande/${order.reference}?t=${order.token}\n\nÀ bientôt,\nL'équipe ${config.company.name}`,
+    text: `Bonjour ${c.firstname || ''} ${c.lastname || ''},\n\nMerci pour votre commande ${order.reference}. Votre paiement de ${euro(order.total_ttc)} a bien été reçu.\n\n${lines}\n\nSuivez votre commande et téléchargez votre facture ici :\n${config.baseUrl}/commande/${order.reference}?t=${order.token}\n\nÀ bientôt,\nL'équipe ${config.company.name}\n\nMédiation de la consommation : conformément aux dispositions du Code de la consommation concernant « le processus de médiation des litiges de la consommation », après nous avoir sollicités et à défaut de réponse vous satisfaisant, vous avez la possibilité de recourir gratuitement à une procédure de médiation de la consommation auprès de : ${md.name}, ${md.address} – Tél. : ${md.phone} – ${md.url} – ${md.email}`,
   });
   await mailer.toAdmin(`Nouvelle commande payée ${order.reference}`, `${c.company || ''} ${c.firstname} ${c.lastname} – ${euro(order.total_ttc)} TTC\nCoût Realisaprint estimé : ${euro(order.supplier_total_ht)} HT\n\n${lines}\n\n${config.baseUrl}/admin/commandes/${order.id}`);
 }

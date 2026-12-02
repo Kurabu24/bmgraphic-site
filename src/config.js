@@ -95,7 +95,15 @@ const config = {
     director: env.COMPANY_DIRECTOR || 'Mehdi Bouzouidja, Président',
     email: env.COMPANY_EMAIL || 'commande@bmgraphic.fr',
     phone: env.COMPANY_PHONE || '',
-    mediator: env.COMPANY_MEDIATOR || '[nom et site web du médiateur de la consommation à compléter]',
+    mediator: env.COMPANY_MEDIATOR || 'CM2C',
+    // Consumer mediator (art. L612-1 and L641-1 Code de la consommation): shown on the site, CGV, order form, invoice and e-mail.
+    mediation: {
+      name: env.MEDIATOR_NAME || 'CM2C',
+      address: env.MEDIATOR_ADDRESS || '49 rue de Ponthieu, 75008 Paris',
+      phone: env.MEDIATOR_PHONE || '01 89 47 00 14',
+      url: env.MEDIATOR_URL || 'https://www.cm2c.net/declarer-un-litige.php',
+      email: env.MEDIATOR_EMAIL || 'litiges@cm2c.net',
+    },
     host: env.HOST_INFO || 'DigitalOcean, LLC – 101 6th Avenue, New York, NY 10013, USA – www.digitalocean.com',
     iban: env.COMPANY_IBAN || '',
     hours: env.COMPANY_HOURS || '',
